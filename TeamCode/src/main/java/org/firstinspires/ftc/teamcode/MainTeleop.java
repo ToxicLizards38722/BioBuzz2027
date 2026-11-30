@@ -16,7 +16,7 @@ public class MainTeleop extends LinearOpMode {
     @Override
     public void runOpMode() {
         mecanumDrive.init(hardwareMap);
-        intake.init(hardwareMap);
+          intake.init(hardwareMap);
         shooter.init(hardwareMap);
 
         waitForStart();

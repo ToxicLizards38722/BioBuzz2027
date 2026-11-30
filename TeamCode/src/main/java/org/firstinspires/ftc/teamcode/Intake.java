@@ -15,7 +15,6 @@ public class Intake {
         intake = hardwareMap.get(DcMotor.class, "intake");
         leftShurikan = hardwareMap.get(CRServo.class, "leftShurikan");
         rightShurikan = hardwareMap.get(CRServo.class, "rightShurikan");
-
         leftShurikan.setDirection(DcMotorSimple.Direction.REVERSE);
         intake.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
     }

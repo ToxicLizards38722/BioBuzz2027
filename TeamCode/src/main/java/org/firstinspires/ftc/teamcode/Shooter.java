@@ -11,7 +11,7 @@ public class Shooter {
     }
 
     public void start() {
-        shooter.setPower(0.6);
+        shooter.setPower(0.675);
     }
 
     public void stop() {
