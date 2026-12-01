@@ -50,7 +50,7 @@ public class Shooter {
         shooter.setPower(power);
     }
 
-    public void LockServo(double position) {
+    public static void LockServo(double position) {
         if (lockShooter != null) {
             lockShooter.setPosition(position);
         }
