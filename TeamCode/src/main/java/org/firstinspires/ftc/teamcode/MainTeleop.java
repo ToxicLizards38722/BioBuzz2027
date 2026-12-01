@@ -25,11 +25,17 @@ public class MainTeleop extends LinearOpMode {
             mecanumDrive.drive(gamepad1);
             intake.operation(gamepad1);
 
-            if (gamepad1.square) {
-                shooter.start();
+            if (gamepad2.square) {
+                shooter.runAtVelocity(0.65);
             }
-            if (gamepad1.triangle) {
+            if (gamepad2.triangle) {
                 shooter.stop();
+            }
+            if (gamepad1.square ){
+                Shooter.LockServo(0.5);
+            }
+            if (gamepad1.triangle ){
+                Shooter.LockServo(0);
             }
         }
     }

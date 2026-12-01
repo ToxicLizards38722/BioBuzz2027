@@ -10,7 +10,7 @@ public class Intake {
     private DcMotor intake;
     private CRServo rightShurikan;
     private CRServo leftShurikan;
-
+    private CRServo lockshooter;
     public void init(HardwareMap hardwareMap) {
         intake = hardwareMap.get(DcMotor.class, "intake");
         leftShurikan = hardwareMap.get(CRServo.class, "leftShurikan");
