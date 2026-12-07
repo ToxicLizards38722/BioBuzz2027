@@ -10,14 +10,14 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 public class MainTeleop extends LinearOpMode {
     MecanumDrive mecanumDrive = new MecanumDrive();
     Intake intake = new Intake();
-
+    FlowerOutTake outtake = new FlowerOutTake();
     Shooter shooter = new Shooter();
-
     @Override
     public void runOpMode() {
         mecanumDrive.init(hardwareMap);
           intake.init(hardwareMap);
         shooter.init(hardwareMap);
+        outtake.init(hardwareMap);
 
         waitForStart();
 
@@ -26,17 +26,18 @@ public class MainTeleop extends LinearOpMode {
             intake.operation(gamepad1);
 
             if (gamepad2.square) {
-                shooter.runAtVelocity(0.65);
+                shooter.runAtVelocity(-14);
             }
             if (gamepad2.triangle) {
                 shooter.stop();
-            }
-            if (gamepad1.square ){
-                Shooter.LockServo(0.5);
-            }
-            if (gamepad1.triangle ){
-                Shooter.LockServo(0);
+           }
+            if (gamepad1.y ) {
+                outtake.moveUp();
+            } else if (gamepad1.x) {
+                outtake.moveDown();
             }
         }
     }
 }
+
+

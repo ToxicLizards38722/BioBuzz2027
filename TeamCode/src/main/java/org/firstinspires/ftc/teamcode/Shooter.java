@@ -8,7 +8,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 public class Shooter {
     private DcMotorEx shooter;
     private PIDController pidController;
-    private Servo lockShooter;
+    private static Servo lockShooter;
 
     public void init(HardwareMap hardwareMap) {
         shooter = hardwareMap.get(DcMotorEx.class, "shooter");
