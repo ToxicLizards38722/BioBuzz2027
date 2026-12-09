@@ -20,6 +20,9 @@ android {
     namespace = 'org.firstinspires.ftc.teamcode'
 
     packagingOptions {
+        jniLibs {
+            pickFirsts += ['**/*.so']
+        }
         jniLibs.useLegacyPackaging true
     }
 }
@@ -28,9 +31,12 @@ repositories {
     maven {
         url "https://repo.dairy.foundation/releases"
     }
+    maven { url 'https://repo.dairy.foundation/releases/'}
 }
 
 dependencies {
     implementation project(':FtcRobotController')
     implementation "org.solverslib:core:0.3.5" // core
+    implementation 'com.pedropathing:revhub:3.0.2'
+    implementation 'com.pedropathing:tuning:1.0.3'
 }

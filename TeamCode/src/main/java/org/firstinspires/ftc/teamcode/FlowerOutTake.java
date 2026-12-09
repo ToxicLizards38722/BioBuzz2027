@@ -2,39 +2,65 @@ package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.util.Range;
 
 public class FlowerOutTake {
-    // הגדרת 2 הסרוואים
     private Servo leftServo;
     private Servo rightServo;
 
-    // הגדרת ערכי הפוזיציות (מספרים בין 0.0 ל-1.0 - יש לכייל לפי הרובוט שלכם!)
-    public static final double UP_POSITION = 0.8;   // פוזיציה למעלה
-    public static final double DOWN_POSITION = 0.2; // פוזיציה למטה
+    // פוזיציות קבועות עבור כפתורים Y ו-X
+    public static final double UP_POSITION = 0.6;
+    public static final double DOWN_POSITION = 0.2;
+
+    // משתנה ששומר את הפוזיציה הנוכחית (מתחיל למטה)
+    private double currentPosition = DOWN_POSITION;
+
+    // גודל הקפיצה בחצים (0.1)
+    private static final double STEP = 0.05;
 
     public void init(HardwareMap hardwareMap) {
-        // חיבור הסרוואים לפי השמות שהגדרתם ב-Configuration בשלט
         leftServo = hardwareMap.get(Servo.class, "leftOuttake");
         rightServo = hardwareMap.get(Servo.class, "rightOuttake");
 
-        // אם הסרוואים מורכבים אחד מול השני (מראה), חובה להפוך את כיוון אחד מהם!
+        // היפוך כיוון לסרוו הימני
         rightServo.setDirection(Servo.Direction.REVERSE);
 
-        // קביעת פוזיציית התחלה בטוחה (למשל למטה)
-        moveDown();
+        // הזזה לפוזיציית ההתחלה
+        updateServos();
     }
 
-    // פונקציה להעלאה למעלה
+    // פונקציה להעלאה מלאה (עבור כפתור Y)
     public void moveUp() {
-        leftServo.setPosition(UP_POSITION);
-        rightServo.setPosition(UP_POSITION);
+        currentPosition = UP_POSITION;
+        updateServos();
     }
 
-    // פונקציה להורדה למטה
+    // פונקציה להורדה מלאה (עבור כפתור X)
     public void moveDown() {
-        leftServo.setPosition(DOWN_POSITION);
-        rightServo.setPosition(DOWN_POSITION);
+        currentPosition = DOWN_POSITION;
+        updateServos();
     }
 
-}
+    // פונקציה שמעלה ב-0.1 (עבור חץ למעלה)
+    public void increasePosition() {
+        currentPosition = Range.clip(currentPosition + STEP, 0.0, 1.0);
+        updateServos();
+    }
 
+    // פונקציה שמורידה ב-0.1 (עבור חץ למטה)
+    public void decreasePosition() {
+        currentPosition = Range.clip(currentPosition - STEP, 0.0, 1.0);
+        updateServos();
+    }
+
+    // שליחת הפוזיציה לשני הסרוואים
+    private void updateServos() {
+        leftServo.setPosition(currentPosition);
+        rightServo.setPosition(currentPosition);
+    }
+
+    // החזרת המיקום הנוכחי להצגה על מסך השלט
+    public double getPosition() {
+        return currentPosition;
+    }
+}
